@@ -361,44 +361,45 @@
       .hero-booked { right:30px; }
     }
     @media(max-width:768px) {
+      html, body { overflow-x:hidden; }
       nav { grid-template-columns:1fr auto; padding:0 20px; height:64px; }
       .nav-links, .nav-right-links, .nav-book { display:none; }
       .hbg { display:flex; }
       .nav-logo { font-size:1.2rem; letter-spacing:3px; text-align:left; }
-      .hero-h1 { font-size:clamp(2.6rem,13vw,4.5rem); letter-spacing:-0.5px; }
-      .hero-script { font-size:1.2rem; }
+      .hero-h1 { font-size:clamp(2.2rem,11vw,3.8rem); letter-spacing:-0.5px; }
+      .hero-script { font-size:1.1rem; }
       .hero-sub { font-size:13px; letter-spacing:1px; padding:0 10px; }
       .hero-content { padding:0 20px; }
       .hero-booked { display:none; }
       .hero-acts { flex-direction:column; align-items:center; gap:12px; }
       .btn-white, .btn-outline-w { width:100%; max-width:280px; text-align:center; padding:14px 20px; }
-      .trust-strip { grid-template-columns:1fr 1fr; padding:0 20px; }
+      .trust-strip { grid-template-columns:1fr 1fr; padding:0 16px; }
       .tr-item:nth-child(2) { border-right:none; }
-      .tr-n { font-size:2rem; }
-      #services,#portfolio,#process,#packages,#team,#testi,#inquiry { padding:70px 20px; }
+      .tr-n { font-size:1.8rem; }
+      #services,#portfolio,#process,#packages,#team,#testi,#inquiry { padding:64px 20px; }
       .svc-grid, .team-grid, .testi-grid, .pkg-grid { grid-template-columns:1fr; }
       .port-grid { grid-template-columns:1fr; }
       .port-item:nth-child(1) { grid-row:span 1; }
-      .port-item:nth-child(1) img { min-height:260px; }
+      .port-item:nth-child(1) img { min-height:240px; }
       .pkg-card.featured::before { display:none; }
-      .timeline::before { left:20px; }
-      .tl-item { grid-template-columns:auto 1fr; gap:16px; }
-      .tl-content-left { display:none; }
-      .tl-content-right { text-align:left; }
-      .tl-node { width:44px; height:44px; font-size:1rem; }
-      .h2t { font-size:clamp(1.6rem,7vw,2.4rem); }
+      /* timeline — flatten to single left-aligned column */
+      .timeline::before { left:22px; transform:none; }
+      .tl-item { display:flex; flex-direction:row; align-items:flex-start; gap:16px; margin-bottom:40px; }
+      .tl-content-left, .tl-content-empty { display:none !important; }
+      .tl-content-right { display:block !important; text-align:left; flex:1; }
+      .tl-node { width:44px; height:44px; min-width:44px; font-size:.9rem; flex-shrink:0; }
+      .h2t { font-size:clamp(1.4rem,6vw,2rem); }
       .form-row { grid-template-columns:1fr; }
       .fg.full { grid-column:span 1; }
-      .inq-deco { display:none; }
+      .inq-form { padding:24px 16px; }
       footer { padding:50px 20px 28px; }
-      .ft-grid { grid-template-columns:1fr; gap:32px; margin-bottom:36px; }
+      .ft-grid { grid-template-columns:1fr; gap:28px; margin-bottom:32px; }
       .ft-btm { flex-direction:column; gap:10px; text-align:center; }
       .ft-tag { max-width:100%; }
     }
     @media(max-width:400px) {
-      .hero-h1 { font-size:clamp(2.2rem,11vw,3rem); }
-      .tr-n { font-size:1.7rem; }
-      .inq-form { padding:24px 16px; }
+      .hero-h1 { font-size:clamp(1.9rem,9vw,2.6rem); }
+      .tr-n { font-size:1.5rem; }
     }
   </style>
 </head>
@@ -899,6 +900,22 @@ function handleInq(e){
   btn.style.cssText='background:var(--rose);color:#fff;font-size:11px;';
   setTimeout(()=>{btn.textContent=orig;btn.style.cssText='';e.target.reset();},4000);
 }
+
+/* ── MOBILE TIMELINE FIX ── */
+(function(){
+  if(window.innerWidth > 768) return;
+  document.querySelectorAll('.tl-item').forEach(function(item){
+    var left = item.querySelector('.tl-content-left');
+    var right = item.querySelector('.tl-content-right');
+    // if this step has content on left but not right, create a right div
+    if(left && !right){
+      var newRight = document.createElement('div');
+      newRight.className = 'tl-content-right';
+      newRight.innerHTML = left.innerHTML;
+      item.appendChild(newRight);
+    }
+  });
+})();
 </script>
 </body>
 </html>
