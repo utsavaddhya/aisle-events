@@ -829,12 +829,24 @@
 /* CURSOR */
 const cur=document.getElementById('cur'),crng=document.getElementById('cRing');
 let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+function moveCursor(x,y){mx=x;my=y;cur.style.left=mx+'px';cur.style.top=my+'px';}
+document.addEventListener('mousemove',e=>moveCursor(e.clientX,e.clientY));
+document.addEventListener('touchmove',e=>{
+  const t=e.touches[0];moveCursor(t.clientX,t.clientY);
+},{passive:true});
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];moveCursor(t.clientX,t.clientY);
+  cur.style.opacity='1';crng.style.opacity='.35';
+},{passive:true});
+document.addEventListener('touchend',()=>{
+  setTimeout(()=>{cur.style.opacity='0';crng.style.opacity='0';},600);
+},{passive:true});
 (function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;crng.style.left=rx+'px';crng.style.top=ry+'px';requestAnimationFrame(a);})();
 document.querySelectorAll('a,button,.svc-card,.port-item,.tc,.team-card,.pkg-card,.tl-item').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.classList.add('h');crng.classList.add('h');});
   el.addEventListener('mouseleave',()=>{cur.classList.remove('h');crng.classList.remove('h');});
 });
+if('ontouchstart' in window){cur.style.opacity='0';crng.style.opacity='0';}
 
 /* NAV */
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>50));
